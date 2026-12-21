@@ -1,0 +1,21 @@
+[package]
+name = "swatch"
+version = "0.1.0"
+edition = "2024"
+description = "A personal color journal: pick colors from your screen and keep where you found them."
+license = "MIT"
+
+[dependencies]
+rune = { git = "https://github.com/anomalyco/rune", rev = "23ee50114693d7231b9b19bc381ff76fe66ce8d0" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+xcap = "0.7"
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"] }
+chrono ={ version = "0.4", default-features = false, features = ["clock", "std"] }
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
